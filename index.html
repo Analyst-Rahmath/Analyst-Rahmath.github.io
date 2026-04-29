@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahmath B — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0A1628;
+  --navy-mid: #112240;
+  --accent: #64FFDA;
+  --accent-dim: rgba(100,255,218,0.1);
+  --text: #CCD6F6;
+  --text-dim: #8892B0;
+  --white: #E6F1FF;
+  --card-bg: #112240;
+  --border: rgba(100,255,218,0.15);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--navy);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 100;
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--text-dim); text-decoration: none;
+  font-size: 0.85rem; font-weight: 400; letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-cta {
+  border: 1px solid var(--accent); color: var(--accent);
+  padding: 0.4rem 1rem; border-radius: 4px;
+  text-decoration: none; font-size: 0.85rem;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--accent-dim); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 0 max(2rem, calc(50vw - 540px));
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -20%; right: -10%;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(100,255,218,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label {
+  color: var(--accent); font-size: 0.9rem;
+  letter-spacing: 0.15em; margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  color: var(--white); line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.hero h1 em {
+  font-style: italic; color: var(--accent);
+}
+.hero-sub {
+  font-size: 1.1rem; color: var(--text-dim);
+  max-width: 520px; margin-bottom: 2.5rem; line-height: 1.8;
+}
+.hero-sub strong { color: var(--text); font-weight: 500; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: var(--navy);
+  padding: 0.75rem 1.75rem; border-radius: 4px;
+  text-decoration: none; font-weight: 500; font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.85; }
+.btn-secondary {
+  border: 1px solid var(--accent); color: var(--accent);
+  padding: 0.75rem 1.75rem; border-radius: 4px;
+  text-decoration: none; font-weight: 400; font-size: 0.9rem;
+  transition: background 0.2s;
+}
+.btn-secondary:hover { background: var(--accent-dim); }
+.hero-stats {
+  display: flex; gap: 2.5rem; margin-top: 3.5rem;
+  padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.stat-item { }
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem; color: var(--accent);
+}
+.stat-label { font-size: 0.8rem; color: var(--text-dim); margin-top: 2px; }
+
+/* SECTIONS */
+section {
+  padding: 6rem max(2rem, calc(50vw - 540px));
+}
+.section-label {
+  color: var(--accent); font-size: 0.8rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  margin-bottom: 0.75rem; font-weight: 500;
+}
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: var(--white); margin-bottom: 3rem;
+  position: relative; display: inline-block;
+}
+.section-title::after {
+  content: '';
+  position: absolute; bottom: -8px; left: 0;
+  width: 40px; height: 2px; background: var(--accent);
+}
+
+/* ABOUT */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: start;
+}
+.about-text p { color: var(--text-dim); margin-bottom: 1.2rem; font-size: 0.95rem; }
+.about-text p strong { color: var(--text); font-weight: 500; }
+.skills-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.skill-group h4 {
+  color: var(--accent); font-size: 0.75rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  margin-bottom: 0.75rem; font-weight: 500;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.tag {
+  background: var(--accent-dim);
+  border: 1px solid var(--border);
+  color: var(--accent); font-size: 0.78rem;
+  padding: 0.25rem 0.6rem; border-radius: 3px;
+}
+
+/* PROJECTS */
+.projects-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.75rem;
+  transition: transform 0.2s, border-color 0.2s;
+  position: relative; overflow: hidden;
+}
+.project-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 2px; background: var(--accent);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.project-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+.project-card:hover::before { transform: scaleX(1); }
+.project-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem; color: var(--accent-dim);
+  color: rgba(100,255,218,0.15);
+  position: absolute; top: 1rem; right: 1.25rem;
+  font-size: 3rem; line-height: 1;
+}
+.project-tools { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 1rem; }
+.project-tool {
+  font-size: 0.72rem; color: var(--accent);
+  font-family: 'DM Sans', monospace; letter-spacing: 0.03em;
+}
+.project-tool:not(:last-child)::after { content: ' ·'; color: var(--text-dim); }
+.project-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.2rem; color: var(--white);
+  margin-bottom: 0.75rem; line-height: 1.3;
+}
+.project-result {
+  font-size: 0.82rem; color: var(--accent);
+  background: var(--accent-dim);
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.75rem; border-radius: 3px;
+  display: inline-block; margin-bottom: 1rem;
+  font-weight: 500;
+}
+.project-desc { font-size: 0.88rem; color: var(--text-dim); margin-bottom: 1.25rem; }
+.project-links { display: flex; gap: 1rem; }
+.project-link {
+  font-size: 0.8rem; color: var(--text-dim);
+  text-decoration: none; display: flex; align-items: center; gap: 0.3rem;
+  transition: color 0.2s;
+}
+.project-link:hover { color: var(--accent); }
+.project-link.featured { color: var(--accent); font-weight: 500; }
+
+/* EXPERIENCE */
+.exp-list { display: flex; flex-direction: column; gap: 2rem; }
+.exp-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.75rem;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 1rem;
+}
+.exp-role { font-size: 1rem; color: var(--white); font-weight: 500; margin-bottom: 0.25rem; }
+.exp-company { font-size: 0.88rem; color: var(--accent); margin-bottom: 0.75rem; }
+.exp-date { font-size: 0.8rem; color: var(--text-dim); white-space: nowrap; }
+.exp-bullets { list-style: none; }
+.exp-bullets li {
+  font-size: 0.88rem; color: var(--text-dim);
+  padding: 0.3rem 0; padding-left: 1rem; position: relative;
+}
+.exp-bullets li::before {
+  content: '▸'; color: var(--accent);
+  position: absolute; left: 0; font-size: 0.7rem; top: 0.4rem;
+}
+
+/* CERTIFICATIONS */
+.cert-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+.cert-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 1.25rem;
+  transition: border-color 0.2s;
+}
+.cert-card:hover { border-color: var(--accent); }
+.cert-issuer { font-size: 0.72rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+.cert-name { font-size: 0.88rem; color: var(--text); font-weight: 400; margin-bottom: 0.3rem; }
+.cert-year { font-size: 0.78rem; color: var(--text-dim); }
+
+/* CONTACT */
+.contact-inner {
+  max-width: 600px;
+}
+.contact-inner p { color: var(--text-dim); margin-bottom: 2rem; font-size: 0.95rem; }
+.contact-links { display: flex; flex-direction: column; gap: 1rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+  color: var(--text-dim); text-decoration: none;
+  font-size: 0.9rem; transition: color 0.2s;
+  padding: 1rem 1.25rem;
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.contact-item:hover { color: var(--accent); border-color: var(--accent); }
+.contact-icon { color: var(--accent); font-size: 1.1rem; width: 20px; text-align: center; }
+.contact-label { font-size: 0.75rem; color: var(--accent); display: block; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.1em; }
+.contact-val { color: var(--text); }
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 2rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem; color: var(--text-dim);
+}
+footer span { color: var(--accent); }
+
+/* ANIMATIONS */
+.fade-in {
+  opacity: 0; transform: translateY(20px);
+  animation: fadeUp 0.6s ease forwards;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav { padding: 1rem; }
+  .nav-links { display: none; }
+  .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .skills-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+  .exp-card { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">RB.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:rahmathb20016@gmail.com" class="nav-cta">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div>
+    <p class="hero-label fade-in">👋 Available for Data Analyst roles</p>
+    <h1 class="fade-in delay-1">Rahmath B<br><em>Data Analyst</em></h1>
+    <p class="hero-sub fade-in delay-2">
+      I turn raw data into <strong>business decisions</strong> — using Python, SQL, Power BI, and Streamlit.
+      MCA graduate with <strong>5 end-to-end projects</strong> and a live deployed analytics application analyzing <strong>$1.51M GMV</strong>.
+    </p>
+    <div class="hero-btns fade-in delay-3">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="https://experiment-pricing-analytics.streamlit.app" target="_blank" class="btn-secondary">Live App ↗</a>
+    </div>
+    <div class="hero-stats fade-in delay-4">
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">End-to-end projects</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$1.51M</div>
+        <div class="stat-label">GMV analyzed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8.5</div>
+        <div class="stat-label">MCA CGPA</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">About me</p>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a Data Analyst based in <strong>Bengaluru, India</strong> with an MCA (8.5 CGPA) from Atria Institute of Technology (VTU). I made a self-directed transition into data analytics in August 2025 — and did it by building, not just studying.</p>
+      <p>In under a year I've built <strong>5 end-to-end analytics projects</strong> covering EDA, A/B testing, machine learning, SQL analysis, and Power BI dashboards — including a <strong>live deployed Streamlit application</strong> analyzing pricing behavior across $1.51M GMV.</p>
+      <p>Before analytics, I spent <strong>2 years as an Assistant Professor</strong> in the BCA department — which means I know how to translate complex data findings into clear, actionable stories for non-technical stakeholders. That's a rare skill in analytics.</p>
+      <p>I'm looking for <strong>Data Analyst or Business Analyst roles</strong> in Bengaluru or Remote where data drives real decisions.</p>
+    </div>
+    <div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <div class="skill-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">DAX</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Libraries</h4>
+          <div class="skill-tags">
+            <span class="tag">Pandas</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Scikit-learn</span>
+            <span class="tag">Seaborn</span>
+            <span class="tag">Plotly</span>
+            <span class="tag">Streamlit</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>BI & Viz</h4>
+          <div class="skill-tags">
+            <span class="tag">Power BI</span>
+            <span class="tag">Tableau</span>
+            <span class="tag">Excel</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Analytics</h4>
+          <div class="skill-tags">
+            <span class="tag">EDA</span>
+            <span class="tag">A/B Testing</span>
+            <span class="tag">Statistics</span>
+            <span class="tag">ML</span>
+            <span class="tag">MySQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background: rgba(17,34,64,0.3);">
+  <p class="section-label">Work</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <span class="project-number">01</span>
+      <div class="project-tools">
+        <span class="project-tool">Python</span>
+        <span class="project-tool">SQL</span>
+        <span class="project-tool">Power BI</span>
+        <span class="project-tool">Streamlit</span>
+        <span class="project-tool">ML</span>
+      </div>
+      <h3 class="project-title">Experiment-Driven Pricing Analytics</h3>
+      <span class="project-result">$1.51M GMV · +3.6% AOV uplift · Live App</span>
+      <p class="project-desc">Analyzed pricing behavior across 1,200 orders using A/B testing, Python, and SQL. Built and deployed a 4-tab Streamlit app with Random Forest ML revenue predictor on Streamlit Cloud.</p>
+      <div class="project-links">
+        <a href="https://experiment-pricing-analytics.streamlit.app" target="_blank" class="project-link featured">↗ Live App</a>
+        <a href="https://github.com/Analyst-Rahmath/experiment-Driven-Pricing-Analytics-for-E-Commerce-Growth" target="_blank" class="project-link">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-number">02</span>
+      <div class="project-tools">
+        <span class="project-tool">Python</span>
+        <span class="project-tool">SQL</span>
+        <span class="project-tool">Power BI</span>
+        <span class="project-tool">Pandas</span>
+      </div>
+      <h3 class="project-title">HR Attrition Risk Analysis</h3>
+      <span class="project-result">$4.78M monthly cost quantified</span>
+      <p class="project-desc">Quantified $4.78M monthly attrition cost by analyzing HR dataset with Python, Pandas, Seaborn, and 10 SQL queries. Delivered 4-page Power BI dashboard with DAX measures.</p>
+      <div class="project-links">
+        <a href="https://github.com/Analyst-Rahmath/hr-attrition-analysis" target="_blank" class="project-link featured">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-number">03</span>
+      <div class="project-tools">
+        <span class="project-tool">Python</span>
+        <span class="project-tool">SQL</span>
+        <span class="project-tool">Power BI</span>
+        <span class="project-tool">MySQL</span>
+      </div>
+      <h3 class="project-title">Sales Performance Analysis</h3>
+      <span class="project-result">$2.26M revenue · 47% growth found</span>
+      <p class="project-desc">Analyzed 9,800 sales orders to find $2.26M total revenue and 47% growth from 2015–2018. Identified Technology as top category and West as strongest region using SQL and Power BI.</p>
+      <div class="project-links">
+        <a href="https://github.com/Analyst-Rahmath/sales-performance-analysis" target="_blank" class="project-link featured">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-number">04</span>
+      <div class="project-tools">
+        <span class="project-tool">Python</span>
+        <span class="project-tool">SQL</span>
+        <span class="project-tool">Power BI</span>
+        <span class="project-tool">Excel</span>
+      </div>
+      <h3 class="project-title">Customer Churn Analysis</h3>
+      <span class="project-result">₹14.75L loss · 9.1x ROI channel</span>
+      <p class="project-desc">Analyzed churn across 2,000 customers. Found 29.4% churn rate, ₹14.75L revenue loss, and Referral as best-performing channel at 9.1x ROI. Flagged 446 at-risk high-value customers.</p>
+      <div class="project-links">
+        <a href="https://github.com/Analyst-Rahmath/customer-churn-marketing-analysis" target="_blank" class="project-link featured">↗ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <span class="project-number">05</span>
+      <div class="project-tools">
+        <span class="project-tool">Python</span>
+        <span class="project-tool">Power BI</span>
+        <span class="project-tool">Excel</span>
+        <span class="project-tool">Matplotlib</span>
+      </div>
+      <h3 class="project-title">Student Performance Analysis</h3>
+      <span class="project-result">5–10 pt score uplift identified</span>
+      <p class="project-desc">Analyzed academic performance of 1,000 students. Found test preparation improved scores by 5–10 points. Built interactive Power BI dashboard for educators to identify at-risk students.</p>
+      <div class="project-links">
+        <a href="https://github.com/Analyst-Rahmath/Student-Performance-Analysis" target="_blank" class="project-link featured">↗ GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list">
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Data Analyst — Portfolio Projects</div>
+        <div class="exp-company">Self-directed · Independent</div>
+        <ul class="exp-bullets">
+          <li>Built 5 end-to-end analytics projects covering Python, SQL, Power BI, EDA, A/B testing, and machine learning</li>
+          <li>Deployed a live Streamlit application on Streamlit Cloud analyzing $1.51M GMV with Random Forest ML predictor</li>
+          <li>Created 4-page Power BI dashboards with DAX measures and KPI cards for all major projects</li>
+          <li>Earned 7+ certifications from Deloitte, Tata Group, Accenture, HackerRank, and freeCodeCamp</li>
+        </ul>
+      </div>
+      <div class="exp-date">Aug 2025 — Present</div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Assistant Professor — BCA Department</div>
+        <div class="exp-company">DR NSAM First Grade College · Nitte Deemed University</div>
+        <ul class="exp-bullets">
+          <li>Delivered data-driven curriculum covering programming, databases, and analytical problem-solving to 100+ students</li>
+          <li>Translated complex technical concepts into accessible lessons — directly applicable to stakeholder data storytelling</li>
+          <li>Improved assessment pass rates through systematic performance analysis and curriculum iteration</li>
+        </ul>
+      </div>
+      <div class="exp-date">Oct 2024 — Jul 2025</div>
+    </div>
+
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Assistant Professor — BCA Department</div>
+        <div class="exp-company">Koshys Group of Institutions · Bengaluru</div>
+        <ul class="exp-bullets">
+          <li>Designed and delivered structured curriculum on computer science fundamentals to 80+ students</li>
+          <li>Conducted systematic performance evaluations improving student exam outcomes</li>
+        </ul>
+      </div>
+      <div class="exp-date">Oct 2023 — Oct 2024</div>
+    </div>
+
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <h3 style="font-family:'DM Serif Display',serif; color:var(--white); font-size:1.4rem; margin: 3rem 0 1.5rem;">Certifications</h3>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-issuer">Deloitte</div>
+      <div class="cert-name">Data Analytics Job Simulation</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Tata Group</div>
+      <div class="cert-name">Gen AI Data Analytics Simulation</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Accenture</div>
+      <div class="cert-name">Data Analytics & Visualization</div>
+      <div class="cert-year">2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">HackerRank</div>
+      <div class="cert-name">SQL (Intermediate) Certificate</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">freeCodeCamp</div>
+      <div class="cert-name">Data Analysis with Python</div>
+      <div class="cert-year">2025</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">OneRoadmap</div>
+      <div class="cert-name">Data Analyst Big 4 Ready</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-issuer">Coursera</div>
+      <div class="cert-name">Data Analysis using Microsoft Excel</div>
+      <div class="cert-year">2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: rgba(17,34,64,0.3);">
+  <p class="section-label">Get in touch</p>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-inner">
+    <p>I'm actively looking for Data Analyst and Business Analyst roles in Bengaluru or Remote. If you have an opportunity or just want to connect — reach out, I respond within 24 hours.</p>
+    <div class="contact-links">
+      <a href="mailto:rahmathb20016@gmail.com" class="contact-item">
+        <span class="contact-icon">✉</span>
+        <div>
+          <span class="contact-label">Email</span>
+          <span class="contact-val">rahmathb20016@gmail.com</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/rahmath-b-data-analyst" target="_blank" class="contact-item">
+        <span class="contact-icon">in</span>
+        <div>
+          <span class="contact-label">LinkedIn</span>
+          <span class="contact-val">linkedin.com/in/rahmath-b-data-analyst</span>
+        </div>
+      </a>
+      <a href="https://github.com/Analyst-Rahmath" target="_blank" class="contact-item">
+        <span class="contact-icon">⌥</span>
+        <div>
+          <span class="contact-label">GitHub</span>
+          <span class="contact-val">github.com/Analyst-Rahmath</span>
+        </div>
+      </a>
+      <a href="https://experiment-pricing-analytics.streamlit.app" target="_blank" class="contact-item">
+        <span class="contact-icon">▶</span>
+        <div>
+          <span class="contact-label">Live App</span>
+          <span class="contact-val">experiment-pricing-analytics.streamlit.app</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by <span>Rahmath B</span> · Bengaluru, India · Open to Work</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.project-card, .exp-card, .cert-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
